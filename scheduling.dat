@@ -1,0 +1,32 @@
+# ============================================================
+#  scheduling.dat  –  Pregunta 2
+#  T1: C0=5000L Regular, C1=5000L Diésel
+#  T2: C0=4000L Diésel,  C1=3500L Regular
+#
+#  Tasas: Regular 500 L/min, Diésel 400 L/min
+#  Tiempo limpieza: 5 min al terminar cada compartimento
+#
+#  Operaciones codificadas como:
+#    10 = T1-C0 (Regular), 11 = T1-C1 (Diésel)
+#    20 = T2-C0 (Diésel),  21 = T2-C1 (Regular)
+#
+#  Tiempos de carga:
+#    T1-C0: 5000/500 + 5 = 10 + 5 = 15 min
+#    T1-C1: 5000/400 + 5 = 12.5 + 5 = 17.5 min
+#    T2-C0: 4000/400 + 5 = 10 + 5 = 15 min
+#    T2-C1: 3500/500 + 5 = 7 + 5 = 12 min
+# ============================================================
+
+set OPS := 10 11 20 21;
+
+param proc :=
+    10   15       # T1-C0 Regular
+    11   17.5     # T1-C1 Diésel
+    20   15       # T2-C0 Diésel
+    21   12 ;     # T2-C1 Regular
+
+param bay :=
+    10   R        # T1-C0 usa bahía Regular
+    11   D        # T1-C1 usa bahía Diésel
+    20   D        # T2-C0 usa bahía Diésel
+    21   R ;      # T2-C1 usa bahía Regular

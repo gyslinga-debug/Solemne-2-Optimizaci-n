@@ -1,0 +1,56 @@
+# ============================================================
+#  routing.dat  –  Escenario s=1 (Normal)  –  Pregunta 1
+# ============================================================
+
+set NODES    := 0 1 2 3 4;
+set STATIONS := 1 2 3 4;
+set TRUCKS   := 1 2;
+set COMPS    := 0 1;
+set PRODUCTS := R D;
+
+# --- Demanda [L] por estación y producto ---
+param demand :
+        R      D :=
+    1   3000   2000
+    2   4000   1500
+    3   2500   3000
+    4   1000   2500 ;
+
+# --- Capacidad compartimentos [L] ---
+param cap :
+        0      1 :=
+    1   8000   7000
+    2   6000   9000 ;
+
+# --- Costo fijo por camión [$] ---
+param cost_fixed :=
+    1   500
+    2   400 ;
+
+# --- Hora de salida [h desde 00:00] ---
+param depart :=
+    1   5.00      # 05:00
+    2   5.50 ;    # 05:30
+
+# --- Ventanas de tiempo [h desde 00:00] ---
+param tw_open :=
+    1   6.00
+    2   7.00
+    3   8.00
+    4   6.00 ;
+
+param tw_close :=
+    1  10.00
+    2  12.00
+    3  14.00
+    4  11.00 ;
+
+# --- Matriz de distancias [km] ---
+#   0=Depósito, 1..4=Estaciones
+param dist :
+       0    1    2    3    4 :=
+   0   0   20   35   15   40
+   1  20    0   10   25   30
+   2  35   10    0   20   15
+   3  15   25   20    0   30
+   4  40   30   15   30    0 ;
